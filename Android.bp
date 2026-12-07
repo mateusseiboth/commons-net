@@ -1,0 +1,29 @@
+// Apache Commons Net 3.9.0 (https://github.com/apache/commons-net, Apache-2.0): the FTP and FTPS client,
+// used by the Files app (PcFiles) of LineageOS for PCs. Upstream sources are untouched; only the FTP
+// packages and what they use are built.
+package {
+    default_applicable_licenses: ["external_apache-commons-net_license"],
+}
+
+license {
+    name: "external_apache-commons-net_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: [
+        "LICENSE.txt",
+        "NOTICE.txt",
+    ],
+}
+
+java_library {
+    name: "apache-commons-net-ftp",
+    srcs: [
+        "src/main/java/org/apache/commons/net/*.java",
+        "src/main/java/org/apache/commons/net/ftp/**/*.java",
+        "src/main/java/org/apache/commons/net/io/**/*.java",
+        "src/main/java/org/apache/commons/net/util/**/*.java",
+    ],
+    sdk_version: "core_current",
+    java_version: "1.8",
+    visibility: ["//packages/apps/PcFiles"],
+}
